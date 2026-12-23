@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>בבית • יומן המטפלת</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#123a40;font:18px/1.5 Arial,sans-serif}main{max-width:950px;margin:auto;padding:20px}header,nav,.flex,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav{margin:20px 0}nav button{flex:auto}h1,h2,h3,p{margin:0 0 10px}h1{font-size:26px}h2{font-size:22px}small,footer{font-size:15px;color:#48666a}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #cddcd9;border-radius:12px;min-height:46px;padding:10px;max-width:100%}button{cursor:pointer;font-weight:bold}button:hover{border-color:#14796d}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d68a26}.on{background:#076d62;color:white;border-color:#076d62}article,section,.tile{background:white;border:1px solid #dce7e4;border-radius:18px;padding:20px;margin:16px 0}section{background:linear-gradient(120deg,#16384e,#086e62);color:white;padding:24px}strong{display:block;font-size:42px}section small{color:#e0f4ee}.line{border-bottom:1px solid #e9f0ef;padding:12px 0}.line:last-child{border:none}.tiles,.form,.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tile{margin:0;padding:14px}.tile b{display:block;font-size:23px}.form{grid-template-columns:1fr 1fr}.calendar{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}.day{height:84px;padding:5px;display:flex;flex-direction:column;align-items:start;overflow:hidden}.day small{font-size:13px;text-align:right}.sat{background:#fff3dd}.logged{background:#dcf1eb;border-color:#7fbcb2}.notice{background:#fff1d9;color:#794a13;padding:14px;border-radius:12px;margin:14px 0;font-size:16px}.ok{background:#dbf3eb;color:#125849}dialog{padding:22px;border:0;color:inherit;border-radius:18px;width:min(490px,95vw);max-height:92vh}dialog::backdrop{background:#102f3c88}label{display:block;margin:9px 0}label input:not([type=checkbox]),label select,textarea{display:block;width:100%;margin-top:5px}input[type=checkbox]{width:22px;min-height:22px;height:22px;vertical-align:middle}footer{margin:18px 0;text-align:center}.error{color:#a52a31}.tag{font-size:15px;background:#dbece7;padding:6px 12px;border-radius:20px}
+@media(max-width:680px){main{padding:10px}.tiles{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.day{height:72px}.day small{font-size:11px}.calendar{gap:3px}nav{gap:5px}button{font-size:15px;padding:8px}article{padding:12px}strong{font-size:35px}}
+@media print{nav,button,footer,header small,#picker,dialog,.actions{display:none}section{color:black;background:white}section small{color:black}article{break-inside:avoid}.calendar .day{display:flex}body{background:white}}
+.en{display:block;font:normal 14px/1.35 Arial;color:inherit;opacity:.87;unicode-bidi:isolate}section .en,.on .en{color:white}.counts .tile{border-top:4px solid #6fb4ab}.counts .tile:nth-child(6){background:#e0f3ed}.counts .tile:last-child{grid-column:span 2;border-color:#d19841}.counts b{text-align:right;font-size:26px}.hint{color:#476266;font-size:15px;margin:12px 0}canvas{display:block;width:100%;height:auto;background:#f5f9ff;touch-action:none;border:1px dashed #4d748e;border-radius:12px;margin:10px 0;cursor:crosshair}#receipt img{width:300px;max-width:100%;display:block}#receipt .line:nth-of-type(3){font-size:23px}h3{margin-top:20px}@media(max-width:680px){.counts .tile:last-child{grid-column:span 2}.counts b{font-size:22px}.en{font-size:13px}}@media print{#picker,nav,header{display:none!important}#receipt{border:0}}
+[hidden]{display:none!important}
+#receipt{width:100%;max-width:680px;margin:20px auto;overflow-wrap:anywhere;text-align:center;padding:26px;border-top:5px solid #0b685d}
+#receipt h2{font-size:27px}
+#receipt .sliprow{padding:12px 0;border-bottom:1px solid #b8c9ca;break-inside:avoid}
+#receipt .sliprow bdi{display:block;font-size:21px;font-weight:bold}
+#receipt .sliprow:last-of-type bdi{font-size:28px}
+#receipt .en{color:#28464b;font-size:16px}
+#receipt p{text-align:right;margin:18px auto;line-height:1.5}
+#receipt p .en{text-align:left;margin-top:8px}
+#receipt img{display:block;width:265px;max-width:100%;height:auto;margin:0 auto 8px;border-bottom:1px solid #789}
+#receipt .stamp{display:block;font-size:15px}
+@page{size:A4 portrait;margin:16mm}
+@media print{
+html:has(#receipt),body:has(#receipt),body:has(#receipt) main,body:has(#receipt) #view{display:block!important;width:auto!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;position:static!important;background:white!important;color:black!important}
+body:has(#receipt) #view>:not(#receipt),body:has(#receipt) main>:not(#view){display:none!important}
+#receipt{box-sizing:border-box!important;display:block!important;max-width:165mm!important;width:100%!important;margin:0 auto!important;padding:5mm 3mm!important;border:none!important;border-top:1mm solid #17443c!important;border-radius:0;line-height:1.3;font-size:13pt;break-inside:avoid;white-space:normal!important}
+#receipt h2{font-size:21pt;margin-bottom:3mm}#receipt .en,#receipt small{font-size:11.5pt;color:black;opacity:1}
+#receipt .sliprow{padding:3mm 0}#receipt .sliprow bdi{font-size:16pt}#receipt p{margin:4mm 0;font-size:12pt}#receipt img{width:70mm;height:25mm;object-fit:contain}#receipt .stamp{font-size:11pt}
+}
+#statement{overflow:auto}#statement table{width:100%;border-collapse:collapse}#statement td,#statement th{padding:12px 5px;border-bottom:1px solid #ccd}#statement th{background:#e4f2ee}#statement h2,.signed{text-align:center}.signed img{display:block;width:200px;margin:auto}#statement small{color:#795023}#statement .line b{font-size:18px}@media(max-width:680px){#statement table{font-size:12px}#statement td,#statement th{padding:6px 2px;overflow-wrap:anywhere}}#staff{margin:12px 0}.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.three output{display:block;font:bold 23px Arial;color:#076358;padding:12px 0}.three input::placeholder{color:#526d74;opacity:1}.aside{background:#eff7f5;border-right:4px solid #1c8c78;padding:12px;margin:14px 0}summary{cursor:pointer;color:#196362;padding:8px}select{font:inherit;max-width:100%;padding:9px;border-radius:10px}#af h3{margin-top:3px;font-size:21px}@media print{#staff{display:none}body{background:white!important}main{width:100%!important;max-width:180mm!important;margin:0 auto!important;padding:0!important}#view{width:100%!important;margin:0 auto!important}#view>article{width:100%!important;max-width:100%!important;margin:0 auto 7mm!important;box-sizing:border-box!important}.calendar{width:100%!important;margin-inline:auto!important}.calendar .day{min-width:0!important}}.salaryCard .line b{font-size:24px;color:#126357}.salaryCard button{margin-top:14px;width:100%}.payRows .line:last-child{background:#e4f5ef;color:#104b45;font-size:20px;font-weight:bold;padding:12px}.payRows .line{padding:7px;gap:8px}.payRows b{text-align:left}#signform{max-height:80vh;overflow:auto;padding:6px}#signform h2{margin-top:0} .cloudAuth{max-width:650px;margin:8vh auto}.cloudAuth form{max-width:520px;margin:auto}.cloudAuth .hint{min-height:1.5em}.cloudAuth button{flex:1}</style>
+</head><body><main><header><div><h1>בבית · יומן המטפלת<small class="en">At Home · Caregiver journal</small></h1><small>ניהול העסקה אישי / אלי · Personal account / Eli</small></div><span class="tag">גרסה / Version 1.4</span><button id="download" onclick="downloadApp()">הורדת האפליקציה<br>Download app</button></header>
+<div id="staff"></div><nav id="nav"></nav><div class="flex" id="picker" style="display: flex;"><button onclick="step(-1)">חודש קודם<br>Previous</button><input id="month" type="month" aria-label="חודש" min="1900-01" value="2026-12"><button onclick="step(1)">חודש הבא<br>Next</button></div>
+<div id="view"></div><footer id="status" role="status" class=""></footer></main><dialog id="modal"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),money=n=>n.toLocaleString('he-IL',{style:'currency',currency:'ILS'}),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const KEY='care-eli-local-v09',base={archive:[],receipts:[],bills:[],trips:[],legacy:{},name:'',salary:6450,pocket:100,insurance:3464,minimum:6443.85,rate:3.6,days:{},paid:{}};
+const cloudClient=window.supabase.createClient('https://akqxloxbogtislvddeev.supabase.co','sb_publishable_NePRquH0GprY054qu5lGYA_lVPDWpAa');
+let cloudUser=null,saveTail=Promise.resolve();
+const types={normal:'רגיל',vac:'חופשה בתשלום',sick:'מחלה',rest:'מנוחה',mourning:'אבל'};
+const fields={salary:'שכר בסיס חודשי',pocket:'דמי כיס לכל שבת',minimum:'שכר מינימום להשוואה'};
+let db=JSON.parse(JSON.stringify(base)),tab=0,blocked=false;
+const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1),dt=k=>new Date(k+'T12:00:00'),cur=()=>$('month').value,fmt=k=>k.split('-').reverse().join('/');
+function dates(m){let [y,n]=m.split('-').map(Number);return Array.from({length:new Date(y,n,0).getDate()},(_,i)=>m+'-'+pad(i+1))}
+function satList(a,b){
+let done=[],wait=[],sum=0
+for(let k of Object.keys(db.days).sort()){
+if(k<a||k>b||dt(k).getDay()!==6)continue
+let d=db.days[k]
+if(d.work==='full'||d.work==='partial'){done.push(fmt(k));sum+=d.work==='full'?rnd(1.5*(db.salary/25+db.salary/182)):d.satExtra||0}
+else if(d.stay&&!d.restOnly)wait.push(k)}
+return {done,wait,sum:rnd(sum)}}
+function stats(m){
+let z={sats:0,stay:0,holiday:0,full:0,partial:0,vac:0,sick:0,unpaid:0,mourning:0,rest:0,normal:0,other:0,records:0};
+for(let k of dates(m)){if(dt(k).getDay()===6)z.sats++;
+let d=db.days[k];if(!d)continue;z.records++;z[d.kind]++;if(d.stay)z.stay++;if(d.holiday)z.holiday++;if(d.work==='full')z.full++;if(d.work==='partial')z.partial++;z.other+=d.other}
+z.satFull=0;z.satPartial=0;z.satExtra=0;z.pending=0;
+for(let k of dates(m)){let d=db.days[k];if(!d||dt(k).getDay()!==6)continue;
+if(d.work==='full')z.satFull++;
+if(d.work==='partial'){z.satPartial++;if(d.satExtra==null)z.pending++;else z.satExtra+=d.satExtra}}
+z.unit=Math.round((db.salary/25+db.salary/182)*150)/100;z.satPay=Math.round((z.unit*z.satFull+z.satExtra)*100)/100;z.nonSat=Math.round(z.unit*(z.full-z.satFull)*100)/100;z.bonus=z.satPay+z.nonSat;z.pocket=db.pocket*z.sats;z.total=Math.round((db.salary+z.pocket+z.bonus+z.other)*100)/100;return z}
+function validate(o){upgrade(o);let num=x=>Number.isFinite(x)&&x>=0&&x<1e8;
+if(typeof o.name!=='string'||!Object.keys(fields).every(k=>num(o[k]))||o.rate>100||!o.days||!o.paid||Array.isArray(o.days)||Array.isArray(o.paid)||typeof o.days!=='object'||typeof o.paid!=='object')throw Error();
+for(let [k,v] of Object.entries(o.days))if(!/^\d{4}-\d\d-\d\d$/.test(k)||!dates(k.slice(0,7)).includes(k)||!Object.hasOwn(types,v.kind)||!['none','full','partial'].includes(v.work)||typeof v.note!=='string'||!num(v.other)||!['stay','holiday','abroad'].every(f=>typeof v[f]==='boolean'))throw Error();
+for(let [k,v] of Object.entries(o.paid))if(!/^\d{4}-(0[1-9]|1[012])$/.test(k)||!num(v))throw Error();return o}
+let people=[],active=0,storage,dirty=false,pending=0
+const bundle=()=>({version:10,people,active})
+function profile(p){
+ validate(p);if(!p.migrated13){
+if(/jenny|גני|ג׳ני|ג'ני/i.test(p.name||p.draft?.person||'JENNY VORNOA')){
+for(let k of ['2026-12-05','2026-12-19']){
+let d=p.days[k];if(d?.stay&&!d.restOnly&&d.work==='none'&&d.kind==='normal'){d.work='full';d.stay=false}
+}}
+p.migrated13=true}p.name=p.name||p.draft?.person||'JENNY VORNOA';p.hire=p.hire||p.draft?.hire||'2023-05-01';p.docs??=[]
+ if(!/^\d{4}-\d\d-\d\d$/.test(p.hire)||!Array.isArray(p.docs)||p.docs.some(d=>!/^data:(application\/pdf|image\/(png|jpeg));base64,[\w+/]+=*$/.test(d.data)))throw Error()
+ return p}
+function loadBook(b){let list=b.version===10?b.people.map(profile):[profile(b)],i=b.version===10?b.active:0;if(!Number.isInteger(i)||!list[i])throw Error();people=list;active=i;db=list[i]}
+function save(){let note=$('status');dirty=true;pending++;let snapshot;try{if(!cloudUser)throw Error('signed out');validate(db);snapshot=bundle()}catch{pending--;dirty=pending>0;note.textContent='השמירה נכשלה • בדוק התחברות ונסה שוב / Save failed';note.className='error';return Promise.resolve(false)}let run=async()=>{const owner=cloudUser.id;const {error}=await cloudClient.from('caremanager_state').upsert({user_id:owner,app_data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;return true};let task=saveTail.then(run,run);saveTail=task.catch(()=>{});return task.then(()=>{pending--;dirty=pending>0;note.className='';note.textContent='נשמר בענן / Saved to cloud';return true}).catch(()=>{pending--;dirty=pending>0;note.textContent='השמירה בענן נכשלה • בדוק חיבור ונסה שוב / Cloud save failed';note.className='error';return false})}
+function showLogin(message=''){cloudUser=null;$('staff').hidden=true;$('nav').hidden=true;$('picker').hidden=true;$('view').innerHTML='<article class="cloudAuth"><h2>כניסה ליומן בענן</h2><p>התחבר כדי לפתוח את המידע הפרטי שלך.</p><form id="cloudLogin"><label>דוא״ל<input id="cloudEmail" type="email" autocomplete="username" required></label><label>סיסמה<input id="cloudPassword" type="password" autocomplete="current-password" minlength="8" required></label><p id="cloudMessage" class="hint"></p><div class="flex"><button class="on">כניסה</button><button id="cloudSignup" type="button">יצירת חשבון</button></div></form></article>';$('cloudMessage').textContent=message;$('status').textContent='';$('cloudLogin').onsubmit=async e=>{e.preventDefault();let msg=$('cloudMessage');msg.textContent='מתחבר…';let {data,error}=await cloudClient.auth.signInWithPassword({email:$('cloudEmail').value.trim(),password:$('cloudPassword').value});if(error){msg.textContent='הכניסה נכשלה. בדוק דוא״ל וסיסמה.';return}await openCloud(data.user)};$('cloudSignup').onclick=async()=>{let email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||password.length<8){$('cloudMessage').textContent='הזן דוא״ל וסיסמה באורך 8 תווים לפחות.';return}let {data,error}=await cloudClient.auth.signUp({email,password});if(error){$('cloudMessage').textContent='יצירת החשבון נכשלה. בדוק פרטים ונסה שוב.';return}if(data.session)await openCloud(data.user);else $('cloudMessage').textContent='נשלח אליך מייל לאישור החשבון. אשר אותו ואז התחבר.'}}
+async function openCloud(user){cloudUser=user;$('staff').hidden=false;$('nav').hidden=false;$('picker').hidden=false;let {data,error}=await cloudClient.from('caremanager_state').select('app_data').eq('user_id',user.id).maybeSingle();if(error){showLogin('לא ניתן לקרוא את הנתונים בענן.');return}if(data?.app_data){try{loadBook(data.app_data)}catch{showLogin('נתוני הענן לא תקינים. פנה לתמיכה לפני שחזור.');return}render(0);$('status').textContent='מחובר ונשמר בענן / Connected to cloud'}else{loadBook(structuredClone(base));render(0);$('status').textContent='חשבון מוכן. כדי להעביר נתונים, בחר גיבוי דרך מנהלה › גיבוי ושחזור.'}}
+async function logOut(){await cloudClient.auth.signOut();showLogin('יצאת מהמערכת.');}
+async function startApp(){$('month').value=ym(new Date());$('month').onchange=()=>render();try{const {data,error}=await cloudClient.auth.getSession();if(error)throw error;if(data.session)await openCloud(data.session.user);else showLogin()}catch{showLogin('לא ניתן להתחבר כרגע לשירות הענן. בדוק חיבור לאינטרנט ונסה שוב.')}}
+window.addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue=''}})
+function choose(i){active=+i;db=people[active];months.fill(cur());save();render(0)}
+function staff(){return '<div class="flex"><label>כרטיס עובד / Employee <select onchange="choose(this.value)">'+people.map((p,i)=>'<option value="'+i+'" '+(active===i?'selected':'')+'>'+esc(p.name)+' · '+fmt(p.hire)+(p.end?' • הסתיים':'')+'</option>').join('')+'</select></label><button onclick="newPerson()">＋ עובד חדש / New employee</button><button onclick="render(3)">עריכת כרטיס / Edit</button><button onclick="logOut()">יציאה / Sign out</button></div>'}
+function newPerson(){
+let box=$('modal');box.innerHTML='<form id="np"><h2>פתיחת כרטיס עובד</h2>'+field('nn','שם מלא','text','','required maxlength="80"')+field('nh','תחילת העסקה','date',iso(new Date()),'min="1900-01-01" max="9890-01-01" required')+field('nw','משכורת בסיס','number','','required min="0" step=".01"')+field('npk','דמי כיס לשבת','number',0,'required min="0" step=".01"')+'<button class="on">יצירת כרטיס נפרד</button><button type="button" onclick="$(\'modal\').close()">ביטול</button></form>'
+$('np').onsubmit=e=>{e.preventDefault();let name=$('nn').value.trim(),hire=$('nh').value;if(!name||people.some(p=>p.name===name&&p.hire===hire))return alert('בדוק שם ותאריך • ייתכן כרטיס כפול')
+people.push(profile({...structuredClone(base),name,hire,first:hire,salary:+$('nw').value,pocket:+$('npk').value,insurance:0}));box.close();$('month').value=ym(new Date());choose(people.length-1)};box.showModal()}
+function historyBox(){return '<article><h2>היסטוריית סיכומים • '+esc(db.name)+'</h2>'+db.archive.map((r,i)=>'<button onclick="past('+i+')">'+fmt(r.f.a)+' – '+fmt(r.f.b)+(r.ink?' ✓ חתום':'')+'</button>').join('')+'<h3>מסמכים משנים קודמות</h3>'+db.docs.map((d,i)=>'<div class="line"><span>'+esc(d.year)+' · '+esc(d.name)+'</span><button onclick="getDoc('+i+')">הורדה</button></div>').join('')+'<form onsubmit="event.preventDefault();attachDoc()">'+field('dy','שנת סיום','number',new Date().getFullYear()-1,'required min="1900" max="9900"')+'<input id="df" type="file" accept=".pdf,.png,.jpg,.jpeg" required><button>הוספת מסמך להיסטוריה</button></form><small>PDF / PNG / JPG עד 15 MB • לשמירה בלבד, ללא שינוי חישובים</small></article>'}
+async function attachDoc(){let p=db,file=$('df').files[0],year=$('dy').value;if(!file||file.size>15728640||!['application/pdf','image/jpeg','image/png'].includes(file.type))return alert('בדוק סוג וגודל קובץ')
+let reader=new FileReader();reader.onload=async()=>{if(db!==p)return;p.docs.push({year,name:file.name,data:reader.result});if(!await save())alert('לא נשמר בדפדפן • הורד גיבוי');if(db===p)render(2)};reader.onerror=()=>alert('קריאת המסמך נכשלה');reader.readAsDataURL(file)}
+function getDoc(i){let d=db.docs[i],a=document.createElement('a');a.href=d.data;a.download=d.name;a.click()}
+async function restore(f){if(!f.files.length)return;try{let b=JSON.parse(await f.files[0].text())
+if(b.version===10){if(!confirm('שחזור גיבוי מלא יחליף את כל כרטיסי העובדים והמסמכים. להמשיך?'))return;loadBook(b)}
+else{let p=profile(b);if(!confirm('לייבא את הגיבוי הישן לכרטיס של '+p.name+'?'))return
+let i=people.findIndex(x=>x.name===p.name&&x.hire===p.hire);if(i>=0){if(!confirm('להחליף את נתוני הכרטיס הקיים של '+p.name+'?'))return;people[i]=p}else i=people.push(p)-1;active=i;db=p}
+blocked=false;if(!await save())alert('השחזור לענן נכשל. שמור את קובץ הגיבוי ונסה שוב');render(0)}catch{alert('גיבוי לא תקין')}f.value=''}
+function step(i){let [y,n]=cur().split('-').map(Number),m=ym(new Date(y,n-1+i,1));if(m>='1900-01'){$('month').value=m;render()}}
+const line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>',tile=(a,b)=>'<div class="tile"><small>'+a+'</small><b>'+b+'</b></div>';
+const printBtn='<button onclick="printCurrent()">הדפסה / PDF</button>';
+function printCurrent(){if(tab!==1){window.print();return}let w=window.open('','_blank');if(!w)return alert('יש לאפשר חלונות קופצים להדפסה / Allow pop-ups');let content=$('view').innerHTML;let d=w.document;d.open();d.write('<!doctype html><html dir="ltr"><meta charset="utf-8"><title>Care • Calendar</title><style>@page{size:A4 portrait;margin:15mm}*{box-sizing:border-box}html,body{width:100%;padding:0;margin:0;color:#123338;font:12pt/1.4 Arial}article{width:96%;max-width:175mm;margin:4mm auto;direction:rtl;border:1px solid #dce7e4;border-radius:4mm;padding:5mm;overflow-wrap:anywhere;break-inside:avoid}h2{font-size:18pt;margin:3mm 0}p{margin:3mm 0}.calendar{display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:2mm;text-align:center;margin:3mm auto}.calendar>small{font-size:9pt}.calendar .day{display:flex;width:100%;height:22mm;min-width:0;padding:2mm;flex-direction:column;align-items:flex-start;overflow:hidden;border:1px solid #cddcd9;border-radius:3mm;background:white;color:#123a40;font:inherit}.calendar .sat{background:#fff3dd}.calendar .logged{background:#dcf1eb;border-color:#7fbcb2}.calendar .day small{font-size:8pt}.line{display:flex;justify-content:space-between;gap:4mm;padding:2mm 0;border-bottom:1px solid #e9f0ef}button:not(.day),nav,header,footer,#picker{display:none!important}.calendar .day{display:flex!important} .cloudAuth{max-width:650px;margin:8vh auto}.cloudAuth form{max-width:520px;margin:auto}.cloudAuth .hint{min-height:1.5em}.cloudAuth button{flex:1}</style><body>'+content+'</body></html>');d.close();w.focus();w.print()}
+function render(t=tab){tab=t;if(!cur()||!$('month').validity.valid)$('month').value='2026-12';let m=cur(),[y,n]=m.split('-').map(Number),z=stats(m),title=dt(m+'-01').toLocaleDateString('he-IL',{month:'long',year:'numeric'}),html='';
+$('staff').innerHTML=staff();$('nav').innerHTML=['מסך הבית','יומן עבודה','מנהלה'].map((s,i)=>'<button class="'+(Math.min(t,2)===i?'on':'')+'" onclick="render('+(i===2?5:i)+')">'+bi(s,['Home','Calendar','Administration'][i])+'</button>').join('');
+$('picker').style.display=t>=2?'none':'flex';
+if(t===0)html=home(m);
+
+
+
+
+
+if(t===1){
+let days=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'].map(x=>'<small>'+x+'</small>').join('')+'<div></div>'.repeat(dt(m+'-01').getDay());
+for(let k of dates(m)){let d=db.days[k],sat=dt(k).getDay()===6;
+let info=d?[d.stay&&d.work==='none'?'נשארה':'',d.holiday?'חג':'',d.work==='full'?'עבודה מלאה':d.work==='partial'?'חלקית':'',d.kind!=='normal'?types[d.kind]:'',d.abroad?'חו״ל':'',d.other?'+₪':''].filter(Boolean).join(' · '):'';
+days+='<button class="day '+(d?'logged':sat?'sat':'')+'" data-k="'+k+'" onclick="edit(this.dataset.k)">'+Number(k.slice(-2))+'<small>'+esc(info||(d?'דווח':''))+'</small></button>'}
+html='<article><h2>'+title+'</h2><p>בחר יום לעריכה. ירוק מציין יום שתועד. דמי כיס נכללים בכל שבת.</p><div class="calendar">'+days+'</div></article><article><h2>רישומים</h2>'+dates(m).filter(k=>db.days[k]).map(k=>{let d=db.days[k];return line(fmt(k),esc([types[d.kind],d.stay&&d.work==='none'?'נשארה':'',d.holiday?'חג':'',d.abroad?'חו״ל':'',d.work==='full'?'עבודה מלאה':d.work==='partial'?'עבודה חלקית':'',d.other?money(d.other):'',d.note].filter(Boolean).join(' · ')))}).join('')+printBtn+'</article>'}
+if(t===2)html=panel()
+
+
+
+if(t===3)html='<article><h2>כרטיס עובד</h2><form id="settings">'+field('hireCard','תחילת העסקה','date',db.hire,'required min="1900-01-01" max="9890-01-01"')+field('endCard','תאריך סיום (רשות)','date',db.end||'')+'<label>שם המטפלת<input id="worker" value="'+esc(db.name)+'"></label><div class="form">'+Object.entries(fields).map(([k,v])=>'<label>'+v+'<input type="number" required min="0" max="'+(k==='rate'?100:99999999)+'" step=".01" id="'+k+'" value="'+db[k]+'"></label>').join('')+'</div><p class="notice">התעריפים משתנים ידנית לכל הסימולציות. תשלומים שתועדו בפועל לא ישתנו. ההתראות החודשיות מגיעות בנפרד ב־ChatGPT.</p><button class="on">שמירה</button></form></article>';
+if(t===4)html='<article><h2>גיבוי ושחזור</h2><p>המשך לפתוח את אותו הקובץ באותו מיקום, באותו דפדפן ובאותו פרופיל. שינוי שם, העברה או מחיקת נתוני הדפדפן עלולים לנתק את הגישה לנתונים.</p><p>קובץ הגיבוי מכיל מידע אישי וחתימות ואינו מוצפן. שמור אותו במקום פרטי.</p><button class="on" onclick="backup()">הורדת גיבוי לכל העובדים והמסמכים</button><label>בחירת גיבוי לשחזור<input type="file" accept=".json" onchange="restore(this)"></label></article>';
+if(t===7)html=salaryHistory();
+if(t===5)html='<article><h2>מנהלה</h2><div class="form">'+['סיכום שנתי','הגדרות','ביטוחים','גיבוי ושחזור','היסטוריית שכר'].map((x,i)=>'<button style="min-height:110px;text-align:right;font-size:22px" onclick="render('+[2,3,6,4,7][i]+')">'+x+'<br><small>'+['עלות מעסיק וחופשה בחו״ל','כרטיס המטפלת ותעריפי שכר','ביטוח רפואי פרטי וביטוח לאומי','שמירה ושחזור גם מגרסה 0.5','אישורים חודשיים חתומים'][i]+'</small></button>').join('')+'</div></article>';
+if(t===6)html='<div class="notice ok">בחר חודש בכל כרטיס כדי להציג את החודש, הרבעון או השנה הקלנדרית שלו. העלות מתחלקת בין חודשי הכיסוי. תאריך התשלום קובע מתי נרשם התשלום בפועל. אין חיובים אוטומטיים.</div>'+insurance(0)+insurance(1)+printBtn;
+if(t>=2&&t!==5)html='<button onclick="render(5)">חזרה למנהלה</button>'+html;$('view').innerHTML=html;if(t===2){$('af').oninput=()=>refreshA();refreshA()}if(t===3)$('settings').onsubmit=e=>{e.preventDefault();if(!$('worker').value.trim()||$('endCard').value&&$('endCard').value<$('hireCard').value)return alert('בדוק שם ותאריכים');db.hire=$('hireCard').value;db.end=$('endCard').value;db.name=$('worker').value.trim();let prior=db.salary;for(let k in fields)db[k]=Number($(k).value);if(db.draft&&db.draft.w===prior)db.draft.w=db.salary;save();render(0)}}
+function jump(k){$('month').value=k;render(0)}
+function payment(){let a=$('amount');if(!a.reportValidity())return;if(a.value===''){if(db.paid[cur()]!==undefined&&!confirm('למחוק את הסכום המדווח? / Remove amount?'))return;delete db.paid[cur()]}else db.paid[cur()]=Number(a.value);save();render()}
+function edit(k){
+let d=db.days[k]||{},box=$('modal'),sat=dt(k).getDay()===6;
+box.innerHTML='<form id="dayform"><h2>'+fmt(k)+'</h2><label>מצב היום<select id="kind">'+Object.entries(types).map(([x,v])=>'<option value="'+x+'">'+v+'</option>').join('')+'</select></label>'+[['holiday','חג של המטפלת'],...(sat?[['fullSat','עבדה בשבת • תשלום מלא']]:[])].map(([x,v])=>'<label><input id="'+x+'" type="checkbox" '+(d[x]?'checked':'')+'> '+v+'</label>').join('')+'<label>'+(sat?'עבודה בשבת':'עבודה בחג או במנוחה השבועית')+'<select id="work"><option value="none">ללא עבודה מיוחדת</option><option value="full">עבודה מלאה · 25 שעות</option><option value="partial">עבודה חלקית</option></select></label>'+(sat?'<label id="partLabel">תשלום עבור שבת חלקית בלבד (₪)<input type="number" min="0" step=".01" max="99999999" id="satExtra" value="'+(d.satExtra??'')+'"><small>אין לרשום שוב בשדה התוספת הידנית.</small></label>':'')+'<small>בחפיפה בין חג לשבת תחושב תוספת מלאה אחת בלבד.</small><label>תוספת ידנית שאינה כלולה בחישוב<input type="number" min="0" max="99999999" step=".01" id="other" value="'+(d.other||0)+'"></label><label>הערות<textarea id="note"></textarea></label><div class="flex"><button class="on">שמירה</button><button type="button" id="cancel">ביטול</button><button type="button" id="clear" class="error">ניקוי</button></div></form>';
+$('kind').value=d.kind||'normal';$('work').value=d.work||'none';$('note').value=d.note||'';if(sat){let w=$('work');let partial=document.createElement('input');partial.type='checkbox';partial.checked=w.value==='partial';let lab=document.createElement('label');lab.append(partial,' עבודה חלקית בשבת');w.parentElement.before(lab);w.parentElement.hidden=true;partial.onchange=()=>{w.value=partial.checked?'partial':'none';w.onchange()};$('fullSat').onchange=()=>{$('work').value=$('fullSat').checked?'full':'none';$('work').onchange()};$('work').onchange=()=>{partial.checked=w.value==='partial';$('fullSat').checked=$('work').value==='full';$('partLabel').hidden=$('work').value!=='partial';$('satExtra').disabled=$('partLabel').hidden;$('satExtra').required=!$('partLabel').hidden};$('work').onchange()}
+$('cancel').onclick=()=>box.close();$('clear').onclick=()=>{if(confirm('למחוק את רישום היום?')){delete db.days[k];box.close();save();render()}};
+$('dayform').onsubmit=e=>{e.preventDefault();if($('kind').value!=='normal'&&$('work').value!=='none')return alert('נרשמו היעדרות ועבודה באותו יום. בדוק את הרישום.');let row={restOnly:false,satExtra:sat&&$('work').value==='partial'?Number($('satExtra').value):null,kind:$('kind').value,work:$('work').value,holiday:$('holiday').checked,stay:false,abroad:false,other:Number($('other').value),note:$('note').value.trim()};if(row.kind==='normal'&&row.work==='none'&&!row.holiday&&!row.stay&&!row.abroad&&!row.other&&!row.note)delete db.days[k];else db.days[k]=row;box.close();save();render()};box.showModal()}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bundle())],{type:'application/json'}));a.download='CareBackup_'+Date.now()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const names=['ביטוח רפואי פרטי','ביטוח לאומי'],modes=[12,3],months=[cur(),cur()];
+function idx(m){return +m.slice(0,4)*12+Number(m.slice(5,7))-1}
+function period(i){let len=modes[i],a=Math.floor(idx(months[i])/len)*len;return [a,len]}
+function alloc(r,a,len){let start=idx(r.from),end=idx(r.to),l=end-start+1,c=Math.round(100*r.amount);
+let part=x=>Math.round(c*Math.max(0,Math.min(l,x-start))/l);
+return (part(a+len)-part(a))/100}
+function costs(a,len,i){let all=0,paid=0,n=0;for(let r of db.bills){if(i!==undefined&&r.type!==i)continue;
+if(idx(r.from)<a+len&&idx(r.to)>=a){all+=alloc(r,a,len);n++}
+if(r.date&&idx(r.date)>=a&&idx(r.date)<a+len)paid+=r.amount}return {all,paid,n}}
+function pick(i,v){months[i]=v||cur();render()}
+function mode(i,v){modes[i]=v;render()}
+function insurance(i){
+let [a,l]=period(i),p=costs(a,l,i),title=l===12?'שנת '+Math.floor(a/12):l===3?'רבעון '+(1+(a%12)/3)+' / '+Math.floor(a/12):fmt(months[i]);
+return '<article><div class="flex"><h2>'+names[i]+'</h2><button class="on" onclick="bill('+i+')">＋ רישום חדש</button></div><p class="flex"><input aria-label="חודש בתוך התקופה" type="month" value="'+months[i]+'" onchange="pick('+i+',this.value)">'+[1,3,12].map((v,k)=>'<button class="'+(l===v?'on':'')+'" onclick="mode('+i+','+v+')">'+['חודש','רבעון','שנה'][k]+'</button>').join('')+'</p><h3>'+title+'</h3>'+line('עלות לתקופת הכיסוי',p.n?money(p.all):'אין רישומים')+line('שולם לפי תאריך התשלום',money(p.paid))+
+'<h3>כל הרישומים</h3>'+db.bills.map((r,j)=>r.type!==i?'':'<div class="line"><div><b>'+money(r.amount)+'</b> · '+(r.date?'שולם '+fmt(r.date):'טרם שולם')+'<br><small>'+fmt(r.from)+' עד '+fmt(r.to)+' · '+esc(r.note)+'</small></div><button onclick="bill('+i+','+j+')">עריכה</button></div>').join('')+'</article>'}
+function field(id,title,type,v,extra=''){return '<label>'+title+'<input id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>'}
+function popup(key,j,html,read){
+let box=$('modal');box.innerHTML='<form id="entry">'+html+'<div class="flex"><button class="on">שמירה</button><button id="cancel" type="button">ביטול</button>'+(j>=0?'<button id="remove" type="button" class="error">מחיקה</button>':'')+'</div></form>';
+$('cancel').onclick=()=>box.close();let end=()=>{box.close();save();render()};
+if(j>=0)$('remove').onclick=()=>{if(confirm('למחוק את הרישום הזה?')){db[key].splice(j,1);end()}};
+$('entry').onsubmit=e=>{e.preventDefault();let r=read();if(!validRow(r,key==='trips'))return alert('בדוק את הסכום והתאריכים. תאריך הסיום חייב להיות זהה להתחלה או מאוחר ממנה.');
+if(key==='bills'&&db.bills.some((v,k)=>j!==k&&v.type===r.type&&v.from<=r.to&&v.to>=r.from)&&!confirm('כבר יש כיסוי לתקופה זו. הוספה עלולה ליצור כפל עלויות. להמשיך?'))return;
+db[key][j<0?db[key].length:j]=r;end()};box.showModal()}
+function bill(i,j=-1){
+let [a,l]=period(i),m=x=>Math.floor(x/12)+'-'+pad(x%12+1),r=db.bills[j]||{from:m(a),to:m(a+l-1),amount:i===0&&l===12?db.insurance:''};
+popup('bills',j,'<h2>'+names[i]+'</h2>'+field('from','חודש תחילת הכיסוי','month',r.from,'required')+field('to','חודש סיום הכיסוי כולל','month',r.to,'required')+field('value','סכום לכל התקופה בש״ח','number',r.amount,'min="0" step=".01" required')+field('date','תאריך תשלום · השאר ריק אם טרם שולם','date',r.date)+field('memo',i?'אסמכתה והערות':'חברה, פוליסה והערות','text',r.note),()=>({type:i,from:$('from').value,to:$('to').value,amount:Number($('value').value),date:$('date').value,note:$('memo').value}))}
+function validRow(r,trip){
+let date=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[012])-\d\d$/.test(s)&&dates(s.slice(0,7)).includes(s),month=s=>typeof s==='string'&&/^\d{4}-(0[1-9]|1[012])$/.test(s);
+return typeof r.note==='string'&&Number.isFinite(r.amount)&&r.amount>=0&&r.from<=r.to&&(trip?date(r.from)&&date(r.to)&&typeof r.paid==='boolean'&&typeof r.ticket==='boolean':[0,1].includes(r.type)&&month(r.from)&&month(r.to)&&(r.date===''||date(r.date)))}
+function trip(j=-1){let r=db.trips[j]||{};
+popup('trips',j,'<h2>חופשה בחו״ל</h2>'+field('from','יום יציאה','date',r.from,'required')+field('to','יום חזרה','date',r.to,'required')+'<label><input type="checkbox" id="pay" '+(r.paid?'checked':'')+'> חופשה בתשלום</label><label><input type="checkbox" id="ticket" '+(r.ticket?'checked':'')+'> הכרטיס במימון המעסיק</label>'+field('value','סכום ששולם לתיעוד בלבד','number',r.amount||0,'min="0" step=".01" required')+field('memo','הערות','text',r.note),()=>({from:$('from').value,to:$('to').value,amount:Number($('value').value),paid:$('pay').checked,ticket:$('ticket').checked,note:$('memo').value}))}
+function annual(y,sum,count){
+let a=y*12+4,p=costs(a,12),from=y+'-05-01',to=(y+1)+'-04-30';
+return '<article><h2>עלות מעסיק · מאי עד אפריל</h2>'+line('שכר ותשלומים שדווחו',money(sum))+names.map((name,i)=>line(name,money(costs(a,12,i).all))).join('')+line('סך עלות מתועדת',money(sum+p.all))+line('ביטוחים ששולמו בפועל בתקופה',money(p.paid))+'<small>הסכום כולל שכר מדווח ועלויות כיסוי שהוזנו בלבד, ללא הפרשות. '+count+' מתוך 12 חודשי שכר דווחו. חודשים חסרים אינם מחושבים.</small></article>'+
+'<article><div class="flex"><h2>חופשה בפיליפינים</h2><button onclick="trip()">＋ הוספת חופשה</button></div><small>תיעוד בלבד. מספר הימים כולל את יום היציאה ואינו כולל את יום החזרה. בחר בחודש של שנת הדוח הרצויה.</small>'+
+db.trips.map((r,j)=>r.from>to||r.to<from?'':'<div class="line"><div>'+fmt(r.from)+' עד '+fmt(r.to)+' · '+((Date.parse(r.to)-Date.parse(r.from))/86400000)+' ימים<br>'+(r.paid?'בתשלום':'ללא תשלום')+' · '+money(r.amount)+' · כרטיס במימון '+(r.ticket?'המעסיק':'המטפלת')+'<br>'+esc(r.note)+'</div><button onclick="trip('+j+')">עריכה</button></div>').join('')+
+Object.keys(db.legacy).filter(k=>k>=from&&k<=to).sort().map(k=>line('רישום קודם · '+fmt(k),esc(db.legacy[k]))).join('')+'</article>'}
+const bi=(a,b)=>a+'<small class="en" lang="en" dir="ltr">'+b+'</small>';
+function attendance(m){
+let scheduled=0,worked=0,satWork=0,leave=0,away=0,clash=0;
+for(let k of dates(m)){
+let d=db.days[k]||{},sat=dt(k).getDay()===6,job=!!d.work&&d.work!=='none',trip=db.trips.some(r=>k>=r.from&&k<r.to);
+if(trip)away++;
+if(trip&&job)clash++;
+if(sat){if(job)satWork++;continue}
+scheduled++;
+if(!d.holiday&&(d.kind==='vac'||trip))leave++;
+if(job||(!trip&&!d.holiday&&(!d.kind||d.kind==='normal')))worked++;
+}
+return {scheduled,worked,satWork,leave,away,clash}}
+function snapshot(m){
+let z=stats(m),a=attendance(m);
+return {m,rest:z.rest,mourning:z.mourning,base:db.salary,pocket:z.pocket,sats:z.sats,worked:a.worked,scheduled:a.scheduled,satWork:a.satWork,leave:a.leave,holiday:z.holiday,sick:z.sick,away:a.away,bonus:z.bonus,other:z.other,partial:z.partial,clash:a.clash,total:z.total,paid:db.paid[m]??null,satPay:z.satPay,satFull:z.satFull,satPartial:z.satPartial,satExtra:z.satExtra,unit:z.unit,nonSat:z.nonSat,pending:z.pending}}
+function details(s){
+return line(bi('שכר בסיס','Base pay'),money(s.base))+line(bi('דמי כיס','Pocket money'),money(s.pocket))+line(bi('עבודה בשבת','Saturday work'),'<bdi>'+s.satFull+' × '+money(s.unit)+'</bdi>'+(s.satPartial?' + '+money(s.satExtra):'')+' = '+money(s.satPay))+(s.nonSat?line(bi('עבודה נוספת בחג או במנוחה','Other holiday or rest-day work'),money(s.nonSat)):'')+(s.pending?'<p class="notice">'+bi('חסר סכום לעבודה חלקית בשבת. יש להשלים ביומן.','Partial Saturday payment missing. Update the calendar.')+'</p>':'')+line(bi('תוספות ידניות','Other additions'),money(s.other))+line(bi('שכר חודשי','Monthly salary'),money(s.total))}
+const label=(m)=>bi(dt(m+'-01').toLocaleDateString('he-IL',{month:'long',year:'numeric'}),dt(m+'-01').toLocaleDateString('en-US',{month:'long',year:'numeric'}));
+function counters(s){return '<div class="tiles counts">'+[
+['שבתות בחודש','Saturdays',s.sats],['עבודה בשבת','Saturdays worked',s.satWork],['ימי חופש','Leave days',s.leave],['החגים שלה','Her holidays',s.holiday],['ימי מחלה','Sick days',s.sick],['ימי עבודה א׳–ו׳','Workdays Sun–Fri',s.worked+' / '+s.scheduled],...(s.rest?[['מנוחה','Rest days',s.rest]]:[]),...(s.mourning?[['אבל','Bereavement',s.mourning]]:[]),['תוספות','Additions',money(s.bonus+s.other)]].map(x=>'<div class="tile">'+bi(x[0],x[1])+'<b dir="ltr">'+x[2]+'</b></div>').join('')+'</div>'}
+function home(m){
+let s=snapshot(m);
+return '<section class="flex"><div>'+label(m)+'<strong>'+money(s.total)+'</strong>'+bi('שכר חודשי','Monthly salary')+'</div><button style="color:#124c4b;background:white" onclick="render(1)">'+bi('עדכון היומן','Edit calendar')+'</button></section>'+
+counters(s)+
+(s.away?'<p class="notice">'+bi('ימי נסיעה לפיליפינים כולל שבתות','Trip days including Saturdays')+' '+s.away+'</p>':'')+
+(s.clash?'<p class="notice">'+bi('יש עבודה מדווחת בזמן נסיעה. בדוק את התאריכים.','Work recorded during a trip. Check dates.')+'</p>':'')+
+'<article><h2>'+bi('פירוט התשלום','Payment breakdown')+'</h2>'+details(s)+'</article>'+
+'<article class="salaryCard"><h2>'+bi('סיכום ואישור קבלת שכר','Monthly salary summary and receipt')+'</h2>'+line(bi('סה״כ שכר לחודש','Monthly total')+label(m),money(s.total))+'<button class="on" onclick="signMonth()">'+bi('חתימה על קבלת שכר','Sign salary receipt')+'</button></article>'}
+const receiptText=()=>bi('חתימה זו מאשרת קבלת תשלום לפי החישוב הנ״ל.','This signature confirms receipt of payment according to the above calculation.')
+function salaryRows(s){
+let item=(he,en,val)=>line(bi(he,en),'<bdi>'+val+'</bdi>')
+return '<div class="payRows">'+line(bi('חודש','Month'),label(s.m))+item('משכורת בסיס','Base salary',money(s.base))+
+item('עבודה בשבת','Saturday work',s.satWork+' · '+money(s.satPay))+
+item('דמי כיס לשבת','Saturday pocket money',s.sats+' × '+money(s.sats?s.pocket/s.sats:0)+' = '+money(s.pocket))+
+item('ימי חופשה','Vacation days',s.leave)+item('ימי חג','Holidays',s.holiday)+
+(s.sick?item('ימי מחלה','Sick days',s.sick):'')+(s.nonSat?item('עבודה בחג או במנוחה','Holiday or rest day work',money(s.nonSat)):'')+
+(s.other?item('תוספות ידניות','Other additions',money(s.other)):'')+
+item('סה״כ','Total',money(s.total))+'</div>'}
+function salaryHistory(){
+let records=db.receipts.map((r,i)=>({r,i})).sort((a,b)=>b.r.snap.m.localeCompare(a.r.snap.m)||b.i-a.i)
+let pendingPay=Object.keys(db.paid).filter(m=>!records.some(x=>x.r.snap.m===m&&x.r.snap.paid===db.paid[m])).sort().reverse()
+return '<article><h2>'+bi('היסטוריית שכר','Salary history')+'</h2><h3>'+esc(db.name)+'</h3>'+
+(records.map(({r,i})=>'<div class="line"><div>'+label(r.snap.m)+'<small>'+fmt(r.date)+' · '+esc(r.name)+'</small></div><b>'+money(r.snap.paid)+'</b><button onclick="receipt('+i+')">'+bi('צפייה והדפסה','View and print')+'</button></div>').join('')||bi('אין עדיין אישורים חתומים','No signed receipts yet'))+
+(pendingPay.length?'<h3>'+bi('תשלומים ללא אישור תואם','Payments without a matching receipt')+'</h3>'+pendingPay.map(m=>line(label(m),money(db.paid[m]))).join(''):'')+'</article>'}
+const ack=()=>bi('אני מאשרת שקיבלתי את הסכום המפורט עבור חודש זה. האישור מתעד קבלת כסף בלבד ואינו ויתור על זכויות.','I confirm receipt of the amount shown for this month. This confirms payment only and does not waive any rights.');
+function signMonth(){if(stats(cur()).pending)return alert('נא להשלים תשלום שבת חלקית ביומן / Enter partial Saturday pay first');
+let m=cur(),s=snapshot(m);s.paid=s.total;
+let box=$('modal'),today=iso(new Date())
+box.innerHTML='<form id="signform"><h2>'+bi('אישור קבלת שכר','Salary receipt')+'</h2>'+salaryRows(s)+
+field('person',bi('שם המטפלת','Caregiver name'),'text',db.name,'required maxlength="100"')+
+field('paydate',bi('תאריך קבלת התשלום','Payment date'),'date',today,'required max="'+today+'"')+
+'<label><input type="checkbox" required> '+receiptText()+'</label>'+bi('חתמי כאן בעכבר או באצבע','Sign here using a mouse or finger')+
+'<canvas id="pad" width="840" height="300"></canvas><div class="flex"><button type="button" id="wipe">'+bi('ניקוי','Clear')+'</button><button type="button" id="dismiss">'+bi('ביטול','Cancel')+'</button><button class="on">'+bi('שמירת אישור','Save receipt')+'</button></div></form>';
+box.showModal();let c=$('pad'),g=c.getContext('2d'),pen=null,len=0,last;
+g.lineWidth=4;g.lineCap='round';g.strokeStyle='#193c70';
+function pos(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]}
+c.onpointerdown=e=>{if(pen!==null)return;pen=e.pointerId;c.setPointerCapture(pen);last=pos(e)};
+c.onpointermove=e=>{if(e.pointerId!==pen)return;let p=pos(e);g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(pen===e.pointerId)pen=null};
+$('wipe').onclick=()=>{g.clearRect(0,0,c.width,c.height);len=0};$('dismiss').onclick=()=>box.close();
+$('signform').onsubmit=async e=>{e.preventDefault();let name=$('person').value.trim();if(!name||len<20)return alert('נדרשים שם וחתימה / Name and signature required');
+let r={layout14:true,name,date:$('paydate').value,snap:s,ink:c.toDataURL('image/png'),time:new Date().toISOString()};
+if(s.paid!==s.total&&!confirm('אישור סכום שונה מהשכר החודשי / Confirm different amount: '+money(s.paid)))return;if(box.dataset.busy==='1')return;box.dataset.busy='1';db.paid[m]=s.paid;db.receipts.push(r);let ok=await save();delete box.dataset.busy;box.close();if(!ok)alert('לא נשמר בדפדפן. הדפס ושמור גיבוי לפני יציאה / Storage unavailable. Print and back up before closing.');receipt(db.receipts.length-1)}}
+function downloadApp(){let html=document.documentElement.cloneNode(true);for(let id of ['staff','modal','nav','status','view'])html.querySelector('#'+id).innerHTML='';html.querySelector('#modal').removeAttribute('open');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+html.outerHTML],{type:'text/html;charset=utf-8'}));a.download='CareManager_14.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000)}
+function sliprow(he,en,val){return '<div class="sliprow">'+bi(he,en)+'<bdi>'+esc(val)+'</bdi></div>'}
+function printSlip(){paper(0)}
+function receipt(i){
+let r=db.receipts[i],s=r.snap;
+$('picker').style.display='none';
+$('view').innerHTML='<article id="receipt"><h2>'+bi('אישור קבלת שכר','Salary receipt')+'</h2>'+(r.layout14?line(bi('שם העובדת','Employee'),esc(r.name))+salaryRows(s)+line(bi('תאריך קבלת השכר','Payment date'),fmt(r.date))+'<p>'+receiptText()+'</p>':label(s.m)+sliprow('שם המטפלת','Caregiver',r.name)+sliprow('תאריך קבלת השכר','Payment date',fmt(r.date))+sliprow('סכום שהתקבל בפועל','Amount received',money(s.paid))+'<p>'+ack()+'</p>')+bi('חתימת המטפלת','Caregiver signature')+'<img id="signatureImage" alt="חתימה / Signature" src="'+r.ink+'">'+bi('מועד החתימה','Signed on')+'<bdi class="stamp" dir="ltr">'+esc(new Date(r.time).toLocaleString('en-GB'))+'</bdi></article><div class="flex"><button onclick="render(7)">'+bi('חזרה','Back')+'</button><button class="on" onclick="printSlip()">'+bi('הדפסה או PDF','Print or save PDF')+'</button><button onclick="backup()">'+bi('גיבוי','Backup')+'</button></div>'}
+function upgrade(o){o.archive??=[];if(!Array.isArray(o.archive)||o.archive.some(r=>![r.f.a,r.f.b,r.f.hire,...(r.ink?[r.date]:[])].every(k=>/^\d{4}-\d\d-\d\d$/.test(k))||r.ink&&!/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(r.ink)||[r.total,r.due,r.tenure,r.seen,r.unpaid,r.f.hd,r.partial,r.hol,r.off,r.jobs,r.overlap,...r.rows.flatMap(x=>[x.val,x.paid,x.due]),...(r.ink?[r.amount]:[])].some(x=>!Number.isFinite(x))))throw Error();for(let d of Object.values(o.days)){if(d.satExtra!=null&&(!Number.isFinite(d.satExtra)||d.satExtra<0))throw Error()}
+if(o.receipts===undefined)o.receipts=[];
+if(!Array.isArray(o.receipts)||!o.receipts.every(r=>typeof r.name==='string'&&typeof r.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&typeof r.ink==='string'&&/^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(r.ink)&&typeof r.snap.m==='string'&&/^\d{4}-(0[1-9]|1[012])$/.test(r.snap.m)&&Number.isFinite(r.snap.paid)&&typeof r.time==='string'))throw Error();
+if(!Number.isFinite(o.insurance)||o.insurance<0)throw Error();if(!o.bills)o.bills=[];if(!o.trips)o.trips=[];if(!o.legacy)o.legacy={};
+if(!Array.isArray(o.bills)||!o.bills.every(r=>validRow(r,false))||!Array.isArray(o.trips)||!o.trips.every(r=>validRow(r,true))||typeof o.legacy!=='object'||Object.keys(o.legacy).some(k=>!/^\d{4}-\d\d-\d\d$/.test(k)))throw Error();
+for(let [k,d] of Object.entries(o.days)){if(d.kind==='unpaid'||d.abroad){o.legacy[k]=(d.abroad?'שהייה בחו״ל ':'')+(d.kind==='unpaid'?'ללא תשלום ':'')+d.note;d.abroad=false;if(d.kind==='unpaid'){d.kind='normal';if(!d.other&&!d.holiday&&!d.stay&&d.work==='none')delete o.days[k]}}}
+return o}
+const rnd=x=>Math.round((x+1e-9)*100)/100,iso=d=>ym(d)+'-'+pad(d.getDate()),shift=(k,n)=>{let d=dt(k);d.setDate(d.getDate()+n);return iso(d)}
+const headings=['פנסיה · Pension','פיצויי פיטורים · Severance','חופשה · Vacation','דמי הבראה · Recuperation','ימי חג · Holidays']
+function defaults(){let a=db.first|| (db.hire>'2026-05-01'?db.hire:'2026-05-01'),d=dt(a);d.setFullYear(d.getFullYear()+1);return {pm:'',pc:'',jc:'',a,b:shift(iso(d),-1),hire:db.hire,person:db.name||'JENNY VORNOA',boss:'כהן אליהו',w:db.salary,pct:6.5,hr:451.5,hd:9,v:'',h:'',vr:'',holidayRate:'',part:0,notes:'',...Object.fromEntries(headings.map((_,i)=>['paid'+i,0]))}}
+function calc(f){
+let {a,b,hire,w}=f,months=0,pension=0,v=0,h=0,unpaid=0,years=0,logs=[[],[],[],[],[]],warnings=[],vac=0,off=0,jobs=0,partial=0,overlap=0,seen=0,review=0
+let length=(Date.parse(b)-Date.parse(a))/86400000+1
+if(!(length>0&&length<=3660&&a>=hire&&b<'9900'&&hire>='1900'))throw Error('בחר תקופה תקינה מתחילת ההעסקה ועד עשר שנים בכל דוח')
+let first=dt(hire),pStart=new Date(first);pStart.setMonth(first.getMonth()+6,1);pStart.setDate(Math.min(first.getDate(),dates(ym(pStart)).length))
+for(let k=a;k<=b;k=shift(k,1)){
+let d=dt(k),year=d.getFullYear(),month=d.getMonth(),days=new Date(year,month+1,0).getDate(),day=db.days[k]||{},trip=db.trips.find(t=>t.from<=k&&k<t.to),sat=d.getDay()===6,work=['partial','full'].includes(day.work),away=trip&&!trip.paid
+if(db.days[k])seen++
+if(trip&&work||day.kind==='vac'&&work||away&&day.kind==='vac')warnings.push(fmt(k)+' • חפיפה לבדיקה / Check overlap')
+if(day.holiday){
+if(sat)overlap++
+else if(day.work==='full')jobs++
+else if(day.work==='partial')partial++
+else off++
+logs[4].push(fmt(k)+' '+(sat?'שבת / Sat':work?day.work==='full'?'עבודה / Worked':'חלקי / Part':'חופש / Off'))
+}else if(!sat&&!work&&!away&&(day.kind==='vac'||trip?.paid)){vac++;logs[2].push(fmt(k))}
+if(away){unpaid++;continue}
+months+=1/days;if(d>=pStart)pension+=1/days
+let cy=year-first.getFullYear()+1,ann=year-first.getFullYear()+(k.slice(5)>=hire.slice(5)?1:0)
+v+=(cy<=5?14:cy===6?16:cy===7?18:Math.min(24,Math.floor((cy+14)*6/7)))/(new Date(year,1,29).getMonth()===1?366:365)
+let y=first.getFullYear()+ann,mark=t=>Date.UTC(t,first.getMonth(),first.getDate()),frac=86400000/(mark(y)-mark(y-1))
+years+=frac;h+=frac*(ann===1?5:ann<=3?6:ann<=10?7:ann<=15?8:ann<=19?9:10)
+}
+let vv=f.v===''?rnd(v):f.v,hh=f.h===''?rnd(h):f.h,vr=f.vr===''?rnd(w/25):f.vr,rate=f.holidayRate===''?rnd(1.5*(w/25+w/182)):f.holidayRate
+let auto={pm:rnd(pension),pc:rnd(w*f.pct/100),v:rnd(v),vr:rnd(w/25),h:rnd(h),jc:jobs,holidayRate:rnd(1.5*(w/25+w/182))}
+let pm=f.pm===''?auto.pm:f.pm,pc=f.pc===''?auto.pc:f.pc,jc=f.jc===''?jobs:f.jc
+let left=rnd(vv-vac),hol=f.hd-off-jobs-partial,vals=[rnd(pm*pc),w,rnd(Math.max(left,0)*vr),rnd(hh*f.hr),rnd(jc*rate+f.part)]
+let formulas=[pm+' × '+money(pc),money(w),vv+' − '+vac+' = '+left+' • '+money(vr),hh+' × '+money(f.hr),jc+' × '+money(rate)+' + '+money(f.part)]
+if(jc!==jobs)warnings.push('כמות חג ידנית שונה מהיומן / Holiday override')
+if(db.end&&b>db.end)warnings.push('התקופה חורגת מסיום העבודה / Period after employment')
+if(b<shift(iso(new Date(first.getFullYear()+1,first.getMonth(),first.getDate())),-1))warnings.push('טרם הושלמה שנה • בדוק זכאות להבראה / First year')
+if(left<0||hol<0)warnings.push('חריגה מהמכסה / Check entitlement')
+if(unpaid||Math.abs(months-12)>.001)warnings.push('תקופה חלקית או חריגה • בדוק מכסות וותק / Verify prorating and seniority')
+if(b>iso(new Date()))warnings.push('כולל תחזית עתידית / Includes future dates')
+if(partial)warnings.push('יש עבודה חלקית בחג • בדוק סכום ידני / Verify partial holiday pay')
+if(shift(b,1).slice(5)!==a.slice(5)||+shift(b,1).slice(0,4)!==+a.slice(0,4)+1)warnings.push('התקופה אינה שנה מלאה / Not exactly one year')
+if(rnd(months)!==12)warnings.push('פיצויים מוצגים כמשכורת בסיס אחת גם לתקופה חלקית / Full base salary estimate')
+if(!seen)warnings.push('אין רישומי יומן בתקופה / No daily records')
+if(b>='2026-07-01')warnings.push('אמת תעריף הבראה לשנת ההבראה הבאה / Verify next recuperation rate')
+let rows=vals.map((val,i)=>({val,formula:formulas[i],paid:f['paid'+i],due:i===3||i===4?Math.max(0,rnd(val-f['paid'+i])):0}))
+return {layout13:true,layout12:true,layout11:true,auto,vv,vac,left,f:{...f},rows,logs,warnings,months:rnd(months),unpaid,seen,off,jobs,partial,overlap,hol,tenure:Math.floor((idx(shift(b,1))-idx(hire)-(shift(b,1).slice(8)<hire.slice(8)?1:0))/12),total:rnd(vals.reduce((a,b)=>a+b,0)),due:rnd(rows.reduce((s,r)=>s+r.due,0))}}
+function confirmation(full){
+return full?bi('חתימה זו מאשרת קבלת תשלום לפי החישוב הנ״ל.','This signature confirms receipt of payment as calculated above.'):bi('חתימה זו מאשרת את קבלת הסכום המצוין בלבד.','This signature confirms receipt of the stated amount only.')}
+function report(r){
+if(!r.layout11&&r.ink||!r.auto)return previousReport(r)
+let f=r.f,pick=k=>f[k]===''?r.auto[k]:f[k],part=+f.part||0
+let data=[[pick('pm'),pick('pc'),'חודשים / Months'],[1,f.w,'משכורת / Salary'],[Math.max(0,r.left),pick('vr')],[pick('h'),f.hr],[pick('jc'),pick('holidayRate')]]
+let cash=x=>'<bdi dir="ltr">'+Number(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₪</bdi>'
+let row=(name,q,unit,val,type)=>'<tr><td>'+esc(name)+'</td><td><bdi>'+esc(q)+'</bdi>'+(type?'<br><small>'+type+'</small>':'')+'</td><td>×</td><td>'+cash(unit)+'</td><td><b>'+cash(val)+'</b></td></tr>'
+return '<article id="statement" dir="rtl"><h2>'+bi('סיכום שנתי','Annual settlement')+'</h2><center>תקופת עבודה / Period &nbsp; <bdi dir="ltr">'+fmt(f.a)+' – '+fmt(f.b)+'</bdi></center>'+
+line('עובדת / Caregiver',esc(f.person))+line('מעסיק / Employer',esc(f.boss))+line('תחילת עבודה / Start',fmt(f.hire))+
+'<table style="text-align:center;width:100%;margin:5mm 0"><thead><tr><th>רכיב<br>Item</th><th>מספר ימים<br>Days</th><th>×</th><th>תעריף<br>Rate</th><th>סכום<br>Amount</th></tr></thead><tbody>'+
+data.map(([q,u,t],i)=>row(i===4&&r.layout13?headings[i]+' · מכסה '+f.hd+' · נוצלו '+r.off+' · יתרה '+(f.hd-r.off):i===4&&r.layout12?headings[i]+' ('+f.hd+' בשנה / year)':headings[i],q,u,rnd(r.rows[i].val-(i===4?part:0)),t)).join('')+
+(part?row('חג חלקי · Partial holiday',1,part,part,'תוספת / Extra'):'')+
+'</tbody><tfoot><tr style="font-size:1.12em;border-top:2px solid #126356"><th colspan="4">סה״כ / Total</th><th>'+cash(r.total)+'</th></tr></tfoot></table><div class="signed" style="margin-top:10mm;text-align:center">'+
+(r.ink?'<b>התקבל / Received &nbsp; '+cash(r.amount)+' · '+fmt(r.date)+'</b><br>':'')+confirmation(!r.ink||r.amount===r.total)+
+(r.ink?'<img alt="חתימה / Signature" src="'+esc(r.ink)+'">':'<p style="margin-top:12mm">חתימה / Signature ____________________</p>')+'</div></article>'}
+function previousReport(r){
+let f=r.f
+return '<article id="statement"><h2>'+bi('סיכום שנתי • חישוב תשלומים לעובדת','Annual settlement · Caregiver')+'</h2><center>1 · תקופת עבודה / Period <bdi>'+fmt(f.a)+' – '+fmt(f.b)+'</bdi></center>'+
+line('עובדת / Caregiver',esc(f.person))+line('מעסיק / Employer',esc(f.boss))+line('תחילת עבודה / Start',fmt(f.hire))+line('שנים מלאות / Years • חודשי שכר / Months',r.tenure+' • '+r.months)+
+'<table><thead><tr><th>רכיב<br>Item</th><th>תחשיב<br>Calculation</th><th>שווי<br>Value</th><th>שולם¹<br>Paid</th><th>לבדיקה כעת<br>Review</th></tr></thead><tbody>'+
+r.rows.map((x,i)=>'<tr><th>'+(i+2)+' · '+headings[i]+'</th><td dir="ltr">'+esc(x.formula)+'</td><td>'+money(x.val)+'</td><td>'+money(x.paid)+'</td><td>'+(i<3?'—':money(x.due))+'</td></tr>').join('')+'</tbody></table>'+
+line('7 · סה״כ שווי רכיבים / Combined value',money(r.total))+line('סה״כ תשלומים מדווחים / Recorded payments',money(r.rows.reduce((s,x)=>s+x.paid,0)))+
+line('הבראה וחגים לבדיקה לפני תשלום / Pending review',money(r.due))+
+'<p>¹ לפי דיווח ידני. פנסיה, פיצויים וחופשה למעקב בלבד. רישום תשלום אינו מוחק זכויות.<br>Manual payments. Pension, severance and leave are estimates only. No rights waived.</p>'+
+'<p>חגים / Holidays • מכסה / Quota '+f.hd+' • נוצלו / Off '+r.off+' • עבודה / Worked '+r.jobs+' • חלקי / Partial '+r.partial+' • שבת / Sat '+r.overlap+' • טרם סווגו / Unclassified '+r.hol+'</p>'+
+'<p>חופשה / Vacation • '+(r.logs[2].map(esc).join(', ')||'—')+'<br>חגים / Holidays • '+(r.logs[4].map(esc).join(', ')||'—')+'<br>נסיעה ללא שכר / Unpaid trip • '+r.unpaid+' | רישומים / Entries • '+r.seen+'</p>'+
+'<p>'+esc(f.notes)+'</p><small>'+r.warnings.map(esc).join(' · ')+'</small>'+
+(r.ink?'<div class="signed">קיבלתי / Received '+money(r.amount)+' • '+fmt(r.date)+'<br>אישור קבלה בלבד / Receipt only • '+esc(new Date(r.time).toLocaleString('en-GB'))+'<img src="'+esc(r.ink)+'"></div>':'<p>חתימה / Signature _____________________</p>')+'</article>'}
+
+function panel(){
+let f={...defaults(),...db.draft,person:db.name,hire:db.hire}
+let input=(k,title,type='number')=>field('f_'+k,title,type,f[k],(type==='number'?'min="0" step=".01" max="9999999"':type==='date'?'min="1900-01-01" max="9899-12-31"':'maxlength="160"')+(['v','h','vr','holidayRate','pm','pc','jc','notes'].includes(k)?'':' required')+(['person','hire'].includes(k)?' readonly':''))
+return '<section><h2>סיכום שנתי · Annual settlement</h2>'+esc(db.name)+'</section><form id="af" onsubmit="event.preventDefault();previewA()"><article><h3>1 · תקופת עבודה / Employment period</h3><div class="form">'+input('a','מתאריך','date')+input('b','עד וכולל','date')+input('hire','תחילת עבודה בכרטיס','date')+input('person','עובד/ת','text')+input('boss','מעסיק','text')+input('w','משכורת בסיס ₪')+'</div><p id="years"></p><small>שדות עם ערך אפור מחושבים אוטומטית. מחיקת ערך ידני מחזירה לחישוב האוטומטי. יש לאמת תעריפים, מכסות והיקף עבודה, במיוחד בתקופה חלקית או בשינוי שכר.</small></article>'+
+headings.map((h,i)=>'<article class="component"><h3>'+(i+2)+' · '+h+'</h3><div class="three">'+[
+input('pm','חודשי הפרשה')+input('pc','סכום לחודש ₪'),
+'<label>משכורת בסיס אחת<output id="baseW"></output></label>',
+input('v','ימי זכאות לפני ניצול')+input('vr','סכום ליום ₪'),
+input('h','ימי הבראה')+input('hr','סכום ליום ₪'),
+input('hd','מכסת ימי חג לשנה')+input('jc','חגים מלאים שעבדה ביומן')+input('holidayRate','סכום ליום ₪')
+][i]+'<label>סכום מחושב<output id="val'+i+'"></output></label></div><div id="side'+i+'" class="aside"></div><details><summary>תשלומים קודמים והתאמות</summary><div class="form">'+input('paid'+i,'כבר שולם ₪')+(i===0?input('pct','שיעור פנסיה %'):i===4?input('part','תוספת לעבודה חלקית ₪'):'')+'</div></details></article>').join('')+
+'<article><h3>7 · סה״כ / Total</h3>'+input('notes','הערות ואסמכתאות','text')+'<div id="outputA"></div><button class="on">דוח סופי לחתימה והדפסה</button><button type="button" onclick="autoA()">חזרה לחישוב אוטומטי</button></article></form>'+historyBox()+'<div id="extras"></div>'}
+function autoA(){if(!confirm('לאפס כמויות ותעריפים ידניים לפי הכרטיס? תאריכים ותשלומים יישמרו.'))return
+for(let k of ['w','pm','pc','pct','v','vr','hr','h','jc','hd','holidayRate'])$('f_'+k).value=defaults()[k];refreshA()}
+function previewA(){let r=refreshA();if(!r)return
+$('view').innerHTML='<button onclick="render(2)">עריכת הסיכום</button>'+report(r)+'<div class="flex"><button class="on" id="signAnnual">חתימה ושמירה בהיסטוריה</button><button onclick="paper(1)">הדפסה / PDF</button><button id="unsigned">שמירה ללא חתימה</button></div>'
+$('signAnnual').onclick=()=>signA(r);$('unsigned').onclick=()=>closeA(r)}
+function refreshA(){
+let form=$('af');if(!form.checkValidity()){$('outputA').textContent='בדוק את השדות';return}
+let f=defaults();for(let k in f){let el=$('f_'+k);f[k]=el.type==='number'&&el.value!==''?+el.value:el.value}
+try{let r=calc(f);if(JSON.stringify(db.draft)!==JSON.stringify(f)){db.draft=f;save()}
+for(let k of Object.keys(r.auto))$('f_'+k).placeholder=r.auto[k]
+$('years').textContent='שנות ותק מלאות בסוף התקופה: '+r.tenure+' • חודשי שכר: '+r.months
+$('baseW').textContent=money(f.w)
+let sats=satList(f.a,f.b)
+$('years').textContent+=' • שבתות שעבדה: '+sats.done.length+' • תוספות שבת בשכר החודשי לפי התעריף הנוכחי: '+money(sats.sum)+(sats.done.length?' • '+sats.done.join(', '):'')+(sats.wait.length?' • שהייה ללא דיווח עבודה: '+sats.wait.length:'')
+let notes=['לפי '+f.pct+'% • '+r.rows[0].formula,'אומדן שנתי • משכורת אחת גם אם התקופה חלקית','זכאות '+r.vv+' • נוצלו '+r.vac+' • יתרה '+r.left+' • '+r.logs[2].join(', '),'תעריף מוצע לשנת ההבראה 2026 • בדוק לפני תשלום','מכסה '+f.hd+' • נוצלו '+r.off+' • עבודה מלאה '+r.jobs+' • חלקי '+r.partial+' • שבת '+r.overlap+' • יתרה אחרי ניצול '+(f.hd-r.off)+' • טרם סווגו '+r.hol+' • '+r.logs[4].join(', ')+' • דווח בתשלומים קודמים גם על תוספות חג ששולמו בשכר']
+r.rows.forEach((x,i)=>{$('val'+i).textContent=money(x.val);$('side'+i).textContent=notes[i]+(x.paid?' · שולם '+money(x.paid):'')})
+$('outputA').innerHTML=line('שווי הרכיבים',money(r.total))+line('דווח ששולם',money(r.rows.reduce((s,x)=>s+x.paid,0)))+line('יתרת הבראה וחגים לבדיקה',money(r.due))+'<p>פנסיה, פיצויים וחופשה למעקב בלבד. אין איפוס זכויות. התחשיב הוא אומדן לפי שכר אחיד, 6 ימי עבודה וצבירה יחסית. עדכון תעריפים ידני.</p><small>'+r.warnings.map(esc).join(' · ')+'</small>'
+let from=f.a,to=f.b,rows='',sum=0
+for(let k of Object.keys(db.paid).sort())if(k>=from.slice(0,7)&&k<=to.slice(0,7)){rows+=line(k,money(db.paid[k]));sum+=db.paid[k]}
+let p=costs(idx(from),idx(to)-idx(from)+1)
+$('extras').innerHTML='<article><h2>עלות מעסיק • חודשים מלאים שנכללים או חופפים</h2>'+rows+line('שכר מדווח',money(sum))+line('עלות ביטוחים',money(p.all))+line('סה״כ',money(sum+p.all))+'</article>'+
+'<article><div class="flex"><h2>חופשה בפיליפינים</h2><button onclick="trip()">＋ הוספת חופשה</button></div><small>תיעוד בלבד. מספר הימים כולל את יום היציאה ואינו כולל את יום החזרה. בחר בחודש של שנת הדוח הרצויה.</small>'+
+db.trips.map((r,j)=>r.from>to||r.to<from?'':'<div class="line"><div>'+fmt(r.from)+' עד '+fmt(r.to)+' · '+((Date.parse(r.to)-Date.parse(r.from))/86400000)+' ימים<br>'+(r.paid?'בתשלום':'ללא תשלום')+' · '+money(r.amount)+' · כרטיס במימון '+(r.ticket?'המעסיק':'המטפלת')+'<br>'+esc(r.note)+'</div><button onclick="trip('+j+')">עריכה</button></div>').join('')+
+Object.keys(db.legacy).filter(k=>k>=from&&k<=to).sort().map(k=>line('רישום קודם · '+fmt(k),esc(db.legacy[k]))).join('')+'</article>'
+return r}catch(e){$('outputA').textContent=e.message;$('extras').innerHTML=''}}
+function past(i){$('view').innerHTML='<button onclick="render(2)">חזרה לסיכום שנתי</button>'+report(db.archive[i])+'<button onclick="paper(1)">הדפסה / PDF</button>'}
+async function closeA(r){
+if(!r)return false
+if(db.archive.some(x=>x.f.a<=r.f.b&&r.f.a<=x.f.b)){alert('קיים דוח חופף בארכיון');return false}
+if(!confirm('לשמור דוח סופי בארכיון'+(r.ink?' עם חתימה':' ללא חתימה')+'? לא ניתן לשנות אותו. אין איפוס זכויות.'))return false
+let owner=db,old=db.draft;db.archive.push(r)
+let next=shift(r.f.b,1),end=dt(next);end.setFullYear(end.getFullYear()+1)
+db.draft={...defaults(),a:next,b:shift(iso(end),-1),person:r.f.person,boss:r.f.boss,hire:r.f.hire}
+if(!await save()){owner.archive.pop();owner.draft=old;alert('השמירה נכשלה. יש לגבות את הנתונים');return false}
+if(db===owner)past(db.archive.length-1);return true}
+function signA(r){
+if(!r)return
+if(db.archive.some(x=>x.f.a<=r.f.b&&r.f.a<=x.f.b))return alert('קיים דוח חופף בארכיון')
+let box=$('modal'),today=iso(new Date())
+box.innerHTML='<form id="signform"><h2>אישור קבלה / Receipt</h2>'+esc(r.f.person)+' • '+fmt(r.f.a)+' – '+fmt(r.f.b)+'<p>שמירת החתימה תסגור את השנה ותעביר את הדוח לארכיון. / Signing closes this report.</p>'+field('actual','סכום שהתקבל בפועל / Amount received','number',r.rows.some(x=>x.paid)?'':r.total||'','min=".01" step=".01" required')+field('when','מועד קבלה / Date received','date',today,'max="'+today+'" required')+'<label><input type="checkbox" required> <span id="ack11"></span></label>'+
+'<canvas id="pad" width="840" height="300"></canvas><div class="flex"><button type="button" id="wipe">'+bi('ניקוי','Clear')+'</button><button type="button" id="dismiss">'+bi('ביטול','Cancel')+'</button><button class="on">'+bi('שמירת אישור','Save receipt')+'</button></div></form>';
+function updateAck(){ $('ack11').innerHTML=confirmation(+$('actual').value===r.total);box.querySelector('[type=checkbox]').checked=false }
+updateAck();$('actual').oninput=$('when').oninput=()=>{updateAck();$('wipe').click()}
+box.showModal();let c=$('pad'),g=c.getContext('2d'),pen=null,len=0,last;
+g.lineWidth=4;g.lineCap='round';g.strokeStyle='#193c70';
+function pos(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]}
+c.onpointerdown=e=>{if(pen!==null)return;pen=e.pointerId;c.setPointerCapture(pen);last=pos(e)};
+c.onpointermove=e=>{if(e.pointerId!==pen)return;let p=pos(e);g.beginPath();g.moveTo(...last);g.lineTo(...p);g.stroke();len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(pen===e.pointerId)pen=null};
+$('wipe').onclick=()=>{g.clearRect(0,0,c.width,c.height);len=0};$('dismiss').onclick=()=>box.close();
+$('signform').onsubmit=async e=>{e.preventDefault();if(len<20)return alert('נדרשת חתימה / Please sign')
+if(await closeA({...r,ink:c.toDataURL(),amount:+$('actual').value,date:$('when').value,time:new Date().toISOString()}))box.close()}}
+const docStyle='table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 4px;border-bottom:1px solid #aac4c4;overflow-wrap:anywhere}th{color:#134e50}article{overflow-wrap:anywhere}.signed img{display:block;width:200px;margin:auto}.signed,h2{text-align:center}.line{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #ccd}'
+async function paper(annual){
+let w=window.open('','_blank');if(!w)return alert('יש לאפשר חלונות קופצים להדפסה / Allow pop-ups')
+let d=w.document;d.open();d.write('<!doctype html><html dir="ltr"><meta charset="utf-8"><title>Care • '+(annual?'Annual':'Receipt')+'</title><style>@page{size:A4 portrait;margin:15mm}*{box-sizing:border-box}html,body{width:100%;padding:0;margin:0;color:#123338;font:12pt/1.4 Arial}article{width:96%;max-width:175mm;margin:4mm auto;direction:rtl;border-top:3px solid #165357}'+docStyle+' .en,.stamp{display:block}#receipt{text-align:center;font-size:12pt}#receipt .line{text-align:right;padding:1.6mm 0;align-items:center}#receipt .line b{text-align:left}#receipt .en{font-size:9pt}#receipt h2{margin:3mm 0;font-size:18pt}.payRows .line:last-child{font-weight:bold;border-top:2px solid #126357}#receipt img{width:54mm}#receipt p{margin:4mm 0}h2{font-size:20pt}.en{font-size:11pt}.sliprow{padding:4mm;border-bottom:1px solid #aaa}.sliprow bdi{display:block;font-size:17pt;font-weight:bold}img{display:block;width:65mm;max-width:100%;margin:auto}#statement{font-size:10pt}#statement h2{margin:2mm}td,th{font-size:10pt}tr,.signed,img{break-inside:avoid}p{margin:3mm 0}@media print{button{display:none}} .cloudAuth{max-width:650px;margin:8vh auto}.cloudAuth form{max-width:520px;margin:auto}.cloudAuth .hint{min-height:1.5em}.cloudAuth button{flex:1}</style><body><button onclick="window.print()">הדפסה / Print</button>'+$(annual?'statement':'receipt').outerHTML+'</body></html>');d.close()
+await Promise.all([...d.images].map(im=>im.decode()));w.focus();w.print()}
+
+startApp()
+</script></body><div id="codex-browser-sidebar-comments-root" style="position: fixed; inset: 0px; pointer-events: none; z-index: 2147483647;"></div></html>
